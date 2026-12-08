@@ -1,0 +1,1178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101b35">
+<meta name="description" content="BizKit - Everything Your Business Needs. Smart business tools for entrepreneurs, freelancers and growing businesses.">
+<title>BizKit — Everything Your Business Needs</title>
+<style>
+:root{
+  --navy:#101b35;--blue:#4169e1;--blue2:#6385f5;
+  --bg:#f5f7fc;--white:#fff;--text:#17233d;--muted:#71809b;
+  --line:#e8edf5;--green:#159b70;--red:#d94b5b;
+  --shadow:0 12px 35px rgba(26,48,91,.08);--radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9bb2ff;outline-offset:2px}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:25px;font-weight:850;letter-spacing:-1px;color:var(--navy)}
+.logo span{color:var(--blue)}
+.navlinks{display:flex;gap:26px;align-items:center;color:#5e6c85;font-size:14px;font-weight:650}
+.navlinks a:hover{color:var(--blue)}
+.navright{display:flex;gap:10px;align-items:center}
+.navright #navLoginBtn,.navright #navSignupBtn{white-space:nowrap}
+@media(max-width:900px){.navlinks{gap:14px}.navright{gap:6px}.navright .btn{padding:8px 10px;font-size:12px}}
+@media(max-width:700px){.nav{flex-wrap:wrap}.navlinks{order:3;width:100%;display:none;flex-direction:column;align-items:flex-start;padding:12px 0}.navlinks.open{display:flex}.navright{margin-left:auto}.navright .btn{padding:8px 9px;font-size:11px}.menuBtn{display:block}}
+.btn{border:0;border-radius:11px;padding:12px 19px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.primary{background:var(--blue);color:white;box-shadow:0 7px 16px #4169e133}
+.primary:hover{background:#3157d1}
+.secondary{background:#edf1ff;color:#3456c5}
+.outline{border:1px solid var(--line);background:white;color:var(--text)}
+.small{padding:9px 13px;font-size:13px}
+.menuBtn{display:none;background:#f0f3fa;border:0;border-radius:10px;padding:10px;font-size:20px}
+.hero{padding:88px 0 78px;background:radial-gradient(ellipse at 80% 20%,#dce6ff 0,transparent 42%),linear-gradient(120deg,#fff,#f5f7ff)}
+.heroGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#eaf0ff;color:#3458c8;border-radius:50px;padding:8px 13px;font-size:12px;font-weight:800;letter-spacing:.5px}
+.hero h1{font-size:clamp(40px,5.5vw,65px);line-height:1.08;letter-spacing:-2.8px;margin:22px 0;color:var(--navy)}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p{font-size:17px;color:var(--muted);max-width:570px;line-height:1.8}
+.heroActions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+.trust{font-size:13px;color:#8792a6;margin-top:22px}
+.preview{background:#fff;border:1px solid #e8edfa;border-radius:23px;padding:20px;box-shadow:0 28px 70px #203d7818;transform:rotate(1deg)}
+.previewTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-weight:800}
+.previewGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.previewCard{background:#f7f8fc;border:1px solid #edf0f7;border-radius:14px;padding:17px}
+.previewCard span{font-size:25px}
+.previewCard strong{display:block;margin-top:9px;font-size:14px}
+.previewCard small{color:var(--muted)}
+.previewBottom{margin-top:14px;background:#eef3ff;padding:16px;border-radius:13px;color:#3557c1;font-size:13px;font-weight:700}
+section{padding:76px 0}
+.sectionHead{text-align:center;max-width:680px;margin:0 auto 38px}
+.sectionHead h2{font-size:clamp(29px,4vw,40px);letter-spacing:-1.3px;margin:0 0 10px;color:var(--navy)}
+.sectionHead p{color:var(--muted);margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-28px;position:relative}
+.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:21px;text-align:center;box-shadow:var(--shadow)}
+.stat strong{display:block;font-size:26px;color:var(--blue)}
+.stat span{font-size:13px;color:var(--muted)}
+.toolsSection{background:#fff}
+.categoryTabs{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:25px}
+.tab{padding:9px 16px;border:1px solid var(--line);background:white;border-radius:30px;color:#65718a;font-weight:700;font-size:13px}
+.tab.active,.tab:hover{background:var(--blue);color:white;border-color:var(--blue)}
+.search{display:block;width:min(470px,100%);margin:0 auto 30px;padding:14px 17px;border:1px solid var(--line);border-radius:12px;background:#f9faff}
+.toolGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.toolCard{border:1px solid var(--line);border-radius:16px;padding:21px;background:#fff;transition:.2s;display:flex;flex-direction:column;min-height:190px}
+.toolCard:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cdd8ff}
+.toolIcon{width:46px;height:46px;border-radius:13px;background:#eef2ff;display:grid;place-items:center;font-size:23px;margin-bottom:14px}
+.toolCard h3{margin:0 0 5px;font-size:16px}
+.toolCard p{margin:0;color:var(--muted);font-size:13px;flex:1}
+.toolCard button{margin-top:16px;align-self:flex-start}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{padding:23px;border-radius:16px;background:white;border:1px solid var(--line)}
+.feature .toolIcon{margin-bottom:12px}
+.feature h3{font-size:16px;margin:0 0 6px}
+.feature p{font-size:13px;color:var(--muted);margin:0}
+.pricing{background:#f0f4ff}
+.billing{display:flex;justify-content:center;align-items:center;gap:12px;margin:24px 0 34px;font-size:14px;font-weight:700}
+.switch{border:0;background:#dce4fa;border-radius:30px;width:52px;height:28px;padding:3px}
+.switch span{display:block;width:22px;height:22px;border-radius:50%;background:var(--blue);transition:.2s}
+.switch.year span{transform:translateX(24px)}
+.save{color:var(--green);font-size:12px}
+.priceGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.priceCard{background:white;border:1px solid #e0e6f4;border-radius:19px;padding:27px;position:relative}
+.priceCard.popular{border:2px solid var(--blue);box-shadow:var(--shadow)}
+.popularTag{position:absolute;right:17px;top:17px;background:#eaf0ff;color:#3458c8;font-size:10px;font-weight:850;padding:6px 9px;border-radius:30px}
+.priceCard h3{margin:0;font-size:19px}
+.priceCard .desc{color:var(--muted);font-size:13px}
+.price{font-size:37px;font-weight:850;letter-spacing:-1.5px;margin:20px 0 0;color:var(--navy)}
+.price small{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
+.annual{font-size:12px;color:var(--green);min-height:22px}
+.priceCard ul{padding:0;list-style:none;margin:22px 0}
+.priceCard li{padding:8px 0;border-bottom:1px solid #f0f2f7;font-size:13px;color:#53617a}
+.priceCard li:before{content:"✓";color:var(--green);font-weight:900;margin-right:9px}
+.priceCard .btn{width:100%}
+.faqGrid{max-width:780px;margin:auto}
+details{padding:18px 0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:750}
+details p{color:var(--muted);font-size:14px}
+.cta{background:var(--navy);color:#fff;border-radius:23px;padding:47px;text-align:center}
+.cta h2{font-size:34px;margin:0 0 10px}
+.cta p{color:#c4cee0;margin-bottom:22px}
+footer{background:#0b1429;color:#fff;padding:48px 0 22px}
+.footerGrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:25px}
+footer p,footer a{color:#aab6ce;font-size:13px}
+footer a{display:block;margin:9px 0}
+footer h4{margin:0 0 13px}
+.copyright{border-top:1px solid #26314a;margin-top:32px;padding-top:20px;color:#8492ad;font-size:12px}
+.hidden{display:none!important}
+/* App workspace */
+#workspace{display:none;min-height:100vh;background:#f5f7fc}
+#workspace.show{display:block}
+#landing.hide{display:none}
+.appHeader{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;position:sticky;top:0;z-index:10}
+.appLayout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 68px)}
+.sidebar{background:#fff;border-right:1px solid var(--line);padding:23px 15px}
+.sideLabel{font-size:10px;color:#99a3b5;font-weight:850;letter-spacing:1.2px;padding:12px 10px 8px}
+.sideLink{width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:10px;color:#62708a;font-weight:650;font-size:13px;margin:2px 0}
+.sideLink:hover,.sideLink.active{background:#edf2ff;color:#355bd1}
+.mainApp{padding:30px;min-width:0}
+.appWelcome{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+.appWelcome h1{margin:0;font-size:27px;letter-spacing:-.7px}
+.appWelcome p{margin:4px 0;color:var(--muted);font-size:13px}
+.appStats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:23px}
+.appStat{background:#fff;padding:18px;border:1px solid var(--line);border-radius:15px}
+.appStat span{color:var(--muted);font-size:12px}
+.appStat strong{display:block;font-size:25px;margin-top:6px}
+.appPanel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}
+.appPanel h2{font-size:18px;margin:0 0 17px}
+.recordList{display:grid;gap:9px}
+.record{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:11px;padding:12px}
+.record small{display:block;color:var(--muted)}
+.recordActions{display:flex;gap:6px}
+.recordActions button{border:0;background:#f0f3fa;border-radius:8px;padding:7px 9px;font-size:12px}
+.toolForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:750;color:#53617a}
+.field input,.field select,.field textarea{width:100%;border:1px solid #dfe5ef;border-radius:10px;padding:12px;background:#fff;color:var(--text);min-width:0}
+.field textarea{min-height:100px;resize:vertical}
+.result{background:#eef3ff;border:1px solid #dce6ff;border-radius:12px;padding:15px;margin-top:15px;color:#294eae;white-space:pre-wrap;overflow-wrap:anywhere}
+.notice{padding:12px 15px;border-radius:10px;margin-bottom:15px;font-size:13px}
+.notice.info{background:#eef3ff;color:#3458c8}
+.notice.success{background:#e8f8f1;color:#08784e}
+.notice.error{background:#fff0f0;color:#b63242}
+.empty{padding:24px;text-align:center;color:var(--muted);font-size:13px}
+.appFooter{font-size:12px;color:#9aa4b6;margin-top:20px}
+.mobileBottom{display:none}
+@media(max-width:850px){
+ .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:white;padding:20px;flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line)}
+ .navlinks.open{display:flex}
+ .menuBtn{display:block}
+ .heroGrid{grid-template-columns:1fr}
+ .preview{max-width:560px}
+ .toolGrid{grid-template-columns:repeat(2,1fr)}
+ .features{grid-template-columns:repeat(2,1fr)}
+ .footerGrid{grid-template-columns:repeat(2,1fr)}
+ .appLayout{grid-template-columns:1fr}
+ .sidebar{display:none}
+ .mainApp{padding:22px}
+}
+@media(max-width:560px){
+ .wrap{width:calc(100% - 28px)}
+ .topbar{height:65px}
+ .navlinks{top:65px}
+ .navright #navLoginBtn{display:inline-flex}.navright #navSignupBtn{display:inline-flex}.navright .outline{display:none}
+ .logo{font-size:22px}
+ .hero{padding:58px 0 55px}
+ .hero h1{font-size:43px;letter-spacing:-2px}
+ .hero p{font-size:15px}
+ .stats{grid-template-columns:repeat(2,1fr);gap:9px}
+ .stat{padding:15px 8px}
+ .stat strong{font-size:22px}
+ section{padding:55px 0}
+ .toolGrid,.features,.priceGrid{grid-template-columns:1fr}
+ .toolCard{min-height:165px}
+ .priceCard{padding:23px}
+ .cta{padding:32px 18px}
+ .cta h2{font-size:27px}
+ .footerGrid{grid-template-columns:1fr 1fr}
+ .appHeader{padding:0 14px}
+ .mainApp{padding:17px 13px 90px}
+ .appWelcome{align-items:flex-start}
+ .appWelcome h1{font-size:23px}
+ .appStats{grid-template-columns:repeat(2,1fr)}
+ .appStat:last-child{grid-column:1/-1}
+ .toolForm{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .appPanel{padding:16px}
+ .record{align-items:flex-start}
+ .recordActions{flex-wrap:wrap}
+ .mobileBottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:15}
+ .mobileBottom button{border:0;background:none;color:#68758e;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
+ .mobileBottom span{font-size:19px}
+}
+
+.authOverlay{position:fixed;inset:0;background:rgba(9,18,38,.62);display:none;align-items:center;justify-content:center;padding:18px;z-index:200}
+.authOverlay.show{display:flex}
+.authCard{width:min(440px,100%);background:#fff;border-radius:20px;padding:26px;box-shadow:0 25px 80px rgba(0,0,0,.25);position:relative}
+.authCard h2{margin:0 0 6px;color:var(--navy);font-size:25px}
+.authCard p{margin:0 0 20px;color:var(--muted);font-size:13px}
+.authClose{position:absolute;right:16px;top:13px;border:0;background:#f0f3fa;border-radius:9px;width:34px;height:34px;font-size:20px}
+.authTabs{display:flex;gap:8px;margin:0 0 18px}
+.authTabs button{flex:1;border:1px solid var(--line);background:#f7f8fc;padding:10px;border-radius:10px;font-weight:750;color:#65718a}
+.authTabs button.active{background:#eaf0ff;border-color:#cbd8ff;color:#3458c8}
+.authForm{display:grid;gap:12px}
+.authForm label{display:grid;gap:6px;font-size:12px;font-weight:750;color:#53617a}
+.authForm input{width:100%;border:1px solid #dfe5ef;border-radius:10px;padding:12px}
+.authMessage{font-size:13px;padding:10px 12px;border-radius:9px;background:#eef3ff;color:#3458c8;display:none;margin:0 0 12px}
+.authMessage.show{display:block}
+.authFoot{font-size:11px!important;margin:14px 0 0!important}
+@media(max-width:560px){.authCard{padding:22px 18px}}
+
+
+.authOverlay{backdrop-filter:blur(7px);background:rgba(8,17,38,.72)}
+.authCard{width:min(470px,100%);padding:32px;border:1px solid #edf1f8}
+.authBrand{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.authBrandMark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#4169e1,#8c6cf0);display:grid;place-items:center;color:#fff;font-size:21px;font-weight:900;box-shadow:0 8px 20px #4169e133}
+.authEyebrow{font-size:11px;font-weight:850;letter-spacing:1px;color:#4169e1;text-transform:uppercase}
+.authCard h2{font-size:27px;letter-spacing:-.8px}
+.authCard p{line-height:1.6}
+.authForm label{font-size:12px}
+.authInputWrap{position:relative}
+.authInputWrap input{padding-right:76px}
+.passwordToggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#f1f4fb;color:#52617d;border-radius:7px;padding:5px 8px;font-size:11px;font-weight:750}
+.authLinks{display:flex;justify-content:flex-end;margin-top:-3px}
+.authLinks button,.authSwitch{border:0;background:none;color:#4169e1;font-size:12px;font-weight:750;padding:3px}
+.authDivider{display:flex;align-items:center;gap:12px;color:#98a2b5;font-size:11px;margin:16px 0}
+.authDivider:before,.authDivider:after{content:"";height:1px;background:#e8edf5;flex:1}
+.googleAuth{width:100%;border:1px solid #dfe5ef;background:#fff;color:#34415b;border-radius:10px;padding:11px;font-weight:750}
+.googleAuth:hover{background:#f8faff}
+.authTrust{display:flex;justify-content:center;gap:7px;align-items:center;color:#8994a8;font-size:11px;margin-top:16px}
+.authFoot{font-size:11px!important;line-height:1.5!important;text-align:center}
+.authMessage{line-height:1.5}
+.authForm .btn:disabled,.googleAuth:disabled{opacity:.6;cursor:wait;transform:none}
+.onboardOverlay{position:fixed;inset:0;z-index:190;background:rgba(10,20,42,.68);display:none;align-items:center;justify-content:center;padding:18px}
+.onboardOverlay.show{display:flex}
+.onboardCard{width:min(560px,100%);background:#fff;border-radius:22px;padding:30px;box-shadow:0 25px 80px #0003}
+.onboardProgress{height:6px;border-radius:8px;background:#edf1fa;overflow:hidden;margin:18px 0 24px}
+.onboardProgress span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#4169e1,#8b70f1);border-radius:8px}
+.onboardGrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:20px 0}
+.onboardGrid label{font-size:12px;font-weight:750;color:#53617a;display:grid;gap:6px}
+.onboardGrid input,.onboardGrid select{width:100%;padding:12px;border:1px solid #dfe5ef;border-radius:10px;background:#fff}
+.onboardActions{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.accountPill{border:1px solid var(--line);background:#f8faff;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:750;color:#53617a}
+@media(max-width:560px){.authCard{padding:25px 19px}.onboardCard{padding:23px 18px}.onboardGrid{grid-template-columns:1fr}}
+
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="landing">
+<header class="topbar">
+ <div class="wrap nav">
+  <a class="logo" href="#home">Biz<span>Kit</span>.</a>
+  
+<nav class="navlinks" id="navlinks">
+  <a href="#home">Home</a>
+  <a href="#tools">Tools</a>
+  <a href="#features">Features</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#about">About</a>
+</nav>
+
+  <div class="navright">
+   <button class="btn outline small" id="navLoginBtn" onclick="openAuth('login')">Login</button>
+   <button class="btn outline small" id="navSignupBtn" onclick="openAuth('signup')">Sign Up</button>
+   <a class="btn primary small" href="#pricing">Get Started</a>
+   <button class="menuBtn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="wrap heroGrid">
+  <div>
+   <div class="eyebrow">✦ YOUR BUSINESS TOOLKIT</div>
+   <h1>Everything your business <em>needs.</em></h1>
+   <p>Run your business smarter. Create invoices, track expenses, calculate profits, manage tasks and grow your business — all from one simple toolkit.</p>
+   <div class="heroActions">
+    <button class="btn primary" onclick="openWorkspace()">Explore Business Tools →</button>
+    <a class="btn outline" href="#pricing">View Plans</a>
+   </div>
+   <div class="trust">✓ Simple tools &nbsp; ✓ Works on mobile &nbsp; ✓ No installation required</div>
+  </div>
+  <div class="preview">
+   <div class="previewTop"><span>✦ BizKit Workspace</span><span style="color:#159b70;font-size:12px">● Ready to use</span></div>
+   <div class="previewGrid">
+    <div class="previewCard"><span>🧾</span><strong>Invoice Maker</strong><small>Create invoices</small></div>
+    <div class="previewCard"><span>📊</span><strong>Profit Calculator</strong><small>Know your numbers</small></div>
+    <div class="previewCard"><span>📦</span><strong>Inventory Tracker</strong><small>Track your stock</small></div>
+    <div class="previewCard"><span>📅</span><strong>Task Manager</strong><small>Stay organized</small></div>
+   </div>
+   <div class="previewBottom">✨ 30 practical business tools in one place</div>
+  </div>
+ </div>
+</section>
+
+<div class="wrap stats">
+ <div class="stat"><strong>30</strong><span>Business tools</span></div>
+ <div class="stat"><strong>100%</strong><span>Browser based</span></div>
+ <div class="stat"><strong>24/7</strong><span>Access anytime</span></div>
+ <div class="stat"><strong>1</strong><span>Simple workspace</span></div>
+</div>
+
+<section class="toolsSection" id="tools">
+ <div class="wrap">
+  <div class="sectionHead"><h2>Tools to run your business</h2><p>Everything you need for everyday business operations, organized in one place.</p></div>
+  <div class="categoryTabs" id="categoryTabs">
+   <button class="tab active" data-cat="All">All Tools</button>
+   <button class="tab" data-cat="Finance">Finance</button>
+   <button class="tab" data-cat="Marketing">Marketing</button>
+   <button class="tab" data-cat="Sales">Sales & Inventory</button>
+   <button class="tab" data-cat="Productivity">Productivity</button>
+   <button class="tab" data-cat="Growth">Business Growth</button>
+  </div>
+  <input class="search" id="toolSearch" placeholder="⌕ Search business tools..." aria-label="Search tools">
+  <div class="toolGrid" id="publicToolGrid"></div>
+  <div style="text-align:center;margin-top:28px"><button class="btn primary" onclick="openWorkspace()">Open All Tools →</button></div>
+ </div>
+</section>
+
+<section id="features">
+ <div class="wrap">
+  <div class="sectionHead"><h2>Made for everyday business</h2><p>Simple, useful and easy-to-use tools for people building something great.</p></div>
+  <div class="features">
+   <div class="feature"><div class="toolIcon">⚡</div><h3>Simple workflow</h3><p>Get everyday tasks done without complicated software.</p></div>
+   <div class="feature"><div class="toolIcon">📱</div><h3>Works on every screen</h3><p>Use the website on phones, tablets, laptops and desktops.</p></div>
+   <div class="feature"><div class="toolIcon">💾</div><h3>Save your records</h3><p>Your records are saved to your BizKit account when cloud sync is available; keep a backup of important business information.</p></div>
+   <div class="feature"><div class="toolIcon">🧮</div><h3>Quick calculations</h3><p>Calculate pricing, profit, discounts and marketing budgets.</p></div>
+   <div class="feature"><div class="toolIcon">🗂️</div><h3>Organized workspace</h3><p>Keep useful business tools together in one workspace.</p></div>
+   <div class="feature"><div class="toolIcon">🌍</div><h3>Currency-aware workspace</h3><p>Choose a preferred currency for your business calculations and records.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="pricing" id="pricing">
+ <div class="wrap">
+  <div class="sectionHead"><h2>Simple plans for growing businesses</h2><p>Choose a plan that matches your business goals.</p></div>
+  <div class="billing">
+   <span>Monthly</span><button class="switch" id="billingSwitch" onclick="toggleBilling()" aria-label="Toggle yearly billing"><span></span></button><span>Yearly</span><span class="save">Save 20%</span>
+   <select id="currency" onchange="renderPrices()" style="padding:8px 10px;border:1px solid #dce3f0;border-radius:9px;background:white">
+    <option value="INR">INR ₹</option><option value="USD">USD $</option>
+   </select>
+  </div>
+  <div class="priceGrid" id="priceGrid"></div>
+  <p style="text-align:center;color:#7c89a0;font-size:12px;margin-top:20px">Choose ONE offer per account: a 15-day free trial OR 50% off the first payment on any plan during the first 10 days after BizKit launches. After the discounted first payment, the normal recurring price applies. The 10-day offer window is global and begins on the configured launch date. Payment checkout will be connected separately.</p>
+ </div>
+</section>
+
+<section id="about">
+ <div class="wrap">
+  <div class="sectionHead"><h2>Business should feel simpler</h2><p>BizKit brings practical business utilities into one accessible website. Our goal is to help entrepreneurs spend less time managing routine work and more time growing.</p></div>
+  <div class="cta">
+   <h2>Ready to organize your business?</h2>
+   <p>Explore the tools and get started with your business workspace.</p>
+   <button class="btn primary" onclick="openWorkspace()">Explore BizKit Workspace →</button>
+  </div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="wrap">
+  <div class="sectionHead"><h2>Frequently asked questions</h2><p>Some helpful information about BizKit.</p></div>
+  <div class="faqGrid">
+   <details><summary>Is BizKit a mobile app?</summary><p>No. BizKit is a website that works in your mobile or desktop browser. You do not need to install a native app.</p></details>
+   <details><summary>Can I use BizKit on iPhone and Android?</summary><p>Yes. The website layout adapts to iPhone, Android phones, tablets, laptops and desktop screens.</p></details>
+   <details><summary>Where are my records saved?</summary><p>BizKit keeps a browser copy and attempts to sync records to your Firebase account. Cloud sync depends on your Firebase connection and database rules.</p></details>
+   <details><summary>Is the 15-day trial really free?</summary><p>Yes. Choose Starter, Pro or Elite after signing in. You can try the selected plan for 15 days without making a payment or adding a card. One trial is allowed per account.</p></details>
+   <details><summary>How does the 10-day launch offer work?</summary><p>During the first 10 days after BizKit launches, a user may choose 50% off the first payment on any one plan instead of the 15-day free trial. After that first discounted payment, the normal recurring price applies. The offer is available once per account and only during the global launch window. Checkout must be connected before payments or discounts can be processed.</p></details>
+   <details><summary>Can I pay for a subscription now?</summary><p>Not yet. A secure payment provider and backend need to be integrated before real subscriptions can be sold or discounts charged.</p></details>
+   <details><summary>Can I download invoices?</summary><p>You can print an invoice and choose Save as PDF in your browser's print dialog.</p></details>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="footerGrid">
+   <div><a class="logo" href="#home" style="color:white">Biz<span>Kit.</span></a><p>Everything Your Business Needs.<br>Simple tools for smarter business.</p></div>
+   <div><h4>Explore</h4><a href="#tools">All Tools</a><a href="#features">Features</a><a href="#pricing">Pricing</a></div>
+   <div><h4>Company</h4><a href="#about">About Us</a><a href="#faq">FAQ</a><a href="mailto:hello@bizkit.example">Contact</a></div>
+   <div><h4>Legal</h4><a href="#" onclick="showLegal('Privacy Policy');return false">Privacy Policy</a><a href="#" onclick="showLegal('Terms of Service');return false">Terms of Service</a></div>
+  </div>
+  <div class="copyright">© <span id="year"></span> BizKit. All rights reserved. &nbsp; | &nbsp; Website starter version.</div>
+ </div>
+</footer>
+</div>
+
+<!-- BUSINESS WORKSPACE -->
+<div id="workspace">
+ <header class="appHeader">
+  <a class="logo" href="#" onclick="backHome();return false">Biz<span>Kit.</span></a>
+  <div style="display:flex;gap:9px;align-items:center">
+   <span style="font-size:12px;color:#71809b">Your workspace</span>
+   <button class="btn outline small" onclick="backHome()">← Website</button>
+  </div>
+ </header>
+ <div class="appLayout">
+  <aside class="sidebar">
+   <div class="sideLabel">WORKSPACE</div>
+   <button class="sideLink active" onclick="showDashboard()">⌂ &nbsp; Overview</button>
+   <div class="sideLabel">BUSINESS TOOLS</div>
+   <div id="sideTools"></div>
+   <div class="sideLabel">WEBSITE</div>
+   <button class="sideLink" onclick="backHome()">↗ &nbsp; Back to website</button>
+  </aside>
+  <main class="mainApp">
+   <div id="appContent"></div>
+   <div class="appFooter">BizKit · Your business toolkit · Records are stored in this browser only.</div>
+  </main>
+ </div>
+ <nav class="mobileBottom">
+  <button onclick="showDashboard()"><span>⌂</span>Home</button>
+  <button onclick="showTool('invoice')"><span>🧾</span>Invoice</button>
+  <button onclick="showTool('expense')"><span>💸</span>Expenses</button>
+  <button onclick="showTool('task')"><span>✓</span>Tasks</button>
+  <button onclick="backHome()"><span>🌐</span>Website</button>
+ </nav>
+</div>
+
+<div class="authOverlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle" onclick="if(event.target===this)closeAuth()">
+ <div class="authCard">
+  <button class="authClose" type="button" onclick="closeAuth()" aria-label="Close">×</button>
+  <div class="authBrand"><div class="authBrandMark">B</div><div><div class="authEyebrow">BizKit Workspace</div><strong>Business, made simpler.</strong></div></div>
+  <h2 id="authTitle">Welcome back</h2>
+  <p id="authSubtitle">Sign in to continue to your business workspace.</p>
+  <div class="authTabs">
+   <button type="button" id="loginTab" class="active" onclick="setAuthMode('login')">Log in</button>
+   <button type="button" id="signupTab" onclick="setAuthMode('signup')">Create account</button>
+  </div>
+  <div class="authMessage" id="authMessage" role="status" aria-live="polite"></div>
+  <form class="authForm" id="authForm">
+   <label id="fullNameWrap" class="hidden">Full name<input id="authFullName" type="text" autocomplete="name" placeholder="Your name"></label>
+   <label>Email address<input id="authEmail" type="email" autocomplete="email" required placeholder="you@company.com"></label>
+   <label>Password
+    <div class="authInputWrap"><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"><button class="passwordToggle" type="button" onclick="togglePassword()">Show</button></div>
+   </label>
+   <div class="authLinks" id="forgotWrap"><button type="button" onclick="sendPasswordReset()">Forgot password?</button></div>
+   <button class="btn primary" id="authSubmit" type="submit" style="width:100%">Log in to BizKit</button>
+  </form>
+  <div class="authDivider">or continue with</div>
+  <button class="googleAuth" type="button" id="googleAuthBtn" onclick="signInWithGoogle()">🌐 &nbsp; Continue with Google</button>
+  <div class="authTrust">🔒 Secure account access powered by Firebase</div>
+  <p class="authFoot">By continuing, you agree to BizKit's Terms of Service and Privacy Policy.</p>
+ </div>
+</div>
+
+<div class="onboardOverlay" id="onboardOverlay" role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
+ <div class="onboardCard">
+  <div class="authEyebrow">A quick setup · About 30 seconds</div>
+  <h2 id="onboardTitle" style="margin:8px 0 5px;font-size:27px">Let's set up your workspace</h2>
+  <p style="color:var(--muted);font-size:13px;margin:0">A few details help BizKit feel more useful from day one.</p>
+  <div class="onboardProgress"><span></span></div>
+  <form id="onboardForm">
+   <div class="onboardGrid">
+    <label>Business name<input id="businessName" placeholder="e.g. Bright Studio" required></label>
+    <label>What best describes you?
+     <select id="businessRole"><option>Freelancer</option><option>Agency</option><option>Small business owner</option><option>Consultant</option><option>Creator</option><option>Other</option></select>
+    </label>
+    <label>Business type
+     <select id="businessType"><option>Services</option><option>Retail / Ecommerce</option><option>Marketing</option><option>Technology</option><option>Food / Hospitality</option><option>Other</option></select>
+    </label>
+    <label>Preferred currency
+     <select id="businessCurrency"><option value="USD">USD · $</option><option value="INR">INR · ₹</option><option value="EUR">EUR · €</option><option value="GBP">GBP · £</option><option value="CAD">CAD · $</option><option value="AUD">AUD · $</option><option value="SGD">SGD · $</option><option value="AED">AED</option><option value="NZD">NZD · $</option></select>
+    </label>
+   </div>
+   <div class="onboardActions"><button type="button" class="authSwitch" onclick="skipOnboarding()">I'll do this later</button><button class="btn primary" type="submit">Set up my workspace →</button></div>
+  </form>
+ </div>
+</div>
+
+<div id="toast" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#101b35;color:white;padding:12px 19px;border-radius:11px;font-size:13px;z-index:100;display:none;box-shadow:var(--shadow)"></div>
+
+<script>
+"use strict";
+const tools=[
+{id:"invoice",name:"Invoice Generator",icon:"🧾",cat:"Finance",desc:"Create professional invoices and print or save as PDF."},
+{id:"quote",name:"Quotation Generator",icon:"📄",cat:"Finance",desc:"Prepare quotations for your clients."},
+{id:"profit",name:"Profit Calculator",icon:"📊",cat:"Finance",desc:"Calculate revenue, costs and profit margins."},
+{id:"expense",name:"Expense Tracker",icon:"💸",cat:"Finance",desc:"Record and organize business expenses."},
+{id:"name",name:"Business Name Generator",icon:"💡",cat:"Growth",desc:"Generate business name ideas using built-in word combinations."},
+{id:"plan",name:"Business Plan Creator",icon:"📝",cat:"Growth",desc:"Build and save a structured business plan draft."},
+{id:"proposal",name:"Business Proposal Maker",icon:"🤝",cat:"Growth",desc:"Create a proposal for a potential client."},
+{id:"social",name:"Social Media Calendar",icon:"📅",cat:"Marketing",desc:"Plan your social media content."},
+{id:"budget",name:"Marketing Budget Calculator",icon:"🎯",cat:"Marketing",desc:"Plan and split your marketing budget."},
+{id:"discount",name:"Discount Calculator",icon:"🏷️",cat:"Sales",desc:"Calculate sale prices and savings."},
+{id:"inventory",name:"Inventory Tracker",icon:"📦",cat:"Sales",desc:"Keep track of products and stock."},
+{id:"sales",name:"Sales Calculator",icon:"💰",cat:"Sales",desc:"Calculate total sales and revenue."},
+{id:"pricingcalc",name:"Product Pricing Calculator",icon:"🧮",cat:"Sales",desc:"Calculate selling prices using cost and margin."},
+{id:"task",name:"Business Task Manager",icon:"✅",cat:"Productivity",desc:"Create and manage business tasks."},
+{id:"checklist",name:"Business Checklist",icon:"☑️",cat:"Productivity",desc:"Create reusable business checklists."},
+{id:"crm",name:"Customer CRM",icon:"👥",cat:"Sales",desc:"Save customer contact details and notes."},
+{id:"leads",name:"Lead Management",icon:"🎯",cat:"Sales",desc:"Track prospects and their sales stage."},
+{id:"appointments",name:"Appointment Booking",icon:"🗓️",cat:"Productivity",desc:"Record customer appointments and meeting times."},
+{id:"analytics",name:"Business Analytics",icon:"📈",cat:"Finance",desc:"Review totals from your saved BizKit records."},
+{id:"cashflow",name:"Cash Flow Manager",icon:"💵",cat:"Finance",desc:"Record money coming in and going out."},
+{id:"contract",name:"Contract Generator",icon:"🖊️",cat:"Growth",desc:"Prepare and save a basic contract draft."},
+{id:"purchase",name:"Purchase Order Manager",icon:"📋",cat:"Sales",desc:"Create purchase orders for suppliers."},
+{id:"recurring",name:"Recurring Invoice Planner",icon:"🔁",cat:"Finance",desc:"Schedule repeat invoices and due dates."},
+{id:"team",name:"Team Management",icon:"🧑‍💼",cat:"Productivity",desc:"Keep a directory of team members and roles."},
+{id:"email",name:"Email Campaign Planner",icon:"✉️",cat:"Marketing",desc:"Draft and organize marketing email campaigns; sending is not connected."},
+{id:"support",name:"Customer Support Desk",icon:"🎧",cat:"Productivity",desc:"Track customer questions and support tickets."},
+{id:"documents",name:"Document Manager",icon:"🗂️",cat:"Productivity",desc:"Keep a searchable list of business document details."},
+{id:"portal",name:"Client Portal",icon:"🔐",cat:"Growth",desc:"Maintain client project updates and shared notes."},
+{id:"workflow",name:"Workflow Automation Planner",icon:"⚙️",cat:"Productivity",desc:"Define repeatable business steps and reminders."},
+{id:"tax",name:"Tax Calculator",icon:"🧮",cat:"Finance",desc:"Estimate tax from a taxable amount and entered rate."}
+];
+const $=s=>document.querySelector(s);
+let yearly=false,activeCategory="All",currentTool=null;
+window.records={};
+const planFeatureIds={
+ starter:["invoice","quote","profit","expense","name","proposal","social","discount","sales","pricingcalc","task","checklist"],
+ pro:["invoice","quote","profit","expense","name","proposal","social","discount","sales","pricingcalc","task","checklist","plan","budget","inventory","crm","leads","appointments","analytics","cashflow","recurring","documents"],
+ elite:tools.map(t=>t.id)
+};
+function currentPlan(){
+ const plan=window.currentSubscription?.plan;
+ return ["starter","pro","elite"].includes(plan)?plan:null;
+}
+// Access is denied by default. A Firebase backend must set subscription.verified,
+// subscription.status, subscription.plan and subscription.expiresAt after payment verification.
+function hasVerifiedSubscription(){
+ const user=window.currentSession?.user;
+ const sub=window.currentSubscription||{};
+ const expiry=Number(sub.expiresAt||0);
+ return !!(user?.id && sub.verified===true && sub.status==="active" &&
+   ["starter","pro","elite"].includes(sub.plan) && expiry> Date.now());
+}
+function planCanUseTool(id){
+ const plan=currentPlan();
+ return hasVerifiedSubscription() && !!plan && (planFeatureIds[plan]||[]).includes(id);
+}
+function requiredPlanForTool(id){return planFeatureIds.starter.includes(id)?"Starter":planFeatureIds.pro.includes(id)?"Pro":"Elite"}
+function showPlanLock(tool){
+ const needed=requiredPlanForTool(tool.id);
+ const active=hasVerifiedSubscription();
+ const plan=currentPlan();
+ const message=active?`Your current plan is ${plan.toUpperCase()}. Upgrade to ${needed} to use ${esc(tool.name)}.`:"This tool is locked because this account has no server-verified, active paid subscription. Logging in or creating an account does not unlock tools.";
+ $("#appContent").innerHTML=`<div class="appWelcome"><div><h1>🔒 ${tool.icon} ${tool.name}</h1><p>This tool requires an active paid subscription.</p></div><button class="btn outline small" onclick="showDashboard()">← Overview</button></div><div class="appPanel"><h2>Subscription required</h2><p style="color:var(--muted)">${message}</p><p style="color:var(--muted);font-size:13px">Choose Starter, Pro or Elite. Access will begin only after the payment provider confirms payment and the secure backend activates your subscription.</p><button class="btn primary" onclick="backHome();document.querySelector('#pricing').scrollIntoView({behavior:'smooth'})">View subscription plans</button></div>`;
+}
+
+function recordsStorageKey(){return window.bizkitUserId?"bizkit_records_"+window.bizkitUserId:null}
+function loadRecords(){try{const key=recordsStorageKey();return key?JSON.parse(localStorage.getItem(key)||"{}"):{} }catch(e){return {}}}
+function saveRecords(){try{const key=recordsStorageKey();if(!key)return;localStorage.setItem(key,JSON.stringify(records));if(typeof window.bizkitSaveRecords==="function")window.bizkitSaveRecords(records);}catch(e){toast("Storage is full. Please remove some records.");}}
+function getRecords(id){return records[id]||[]}
+function addRecord(id,data){if(!records[id])records[id]=[];records[id].unshift({...data,_id:Date.now()+Math.random()});saveRecords()}
+function deleteRecord(id,key){if(typeof requireBizKitAuth==="function"&&!requireBizKitAuth())return;records[id]=(records[id]||[]).filter(x=>String(x._id)!==String(key));saveRecords();renderCurrent()}
+function toast(msg){let t=$("#toast");t.textContent=msg;t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",2600)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function money(n){return new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).format(Number(n)||0)}
+function businessCurrency(){return window.currentProfile?.preferred_currency||"INR"}
+function formatCurrency(n,currency=businessCurrency()){
+ const locales={INR:"en-IN",USD:"en-US",EUR:"en-IE",GBP:"en-GB",CAD:"en-CA",AUD:"en-AU",SGD:"en-SG",AED:"en-AE",NZD:"en-NZ"};
+ try{return new Intl.NumberFormat(locales[currency]||"en-US",{style:"currency",currency,maximumFractionDigits:2}).format(Number(n)||0)}
+ catch{return `${currency} ${money(n)}`}
+}
+function renderPublicTools(){
+ let q=($("#toolSearch")?.value||"").toLowerCase();
+ let list=tools.filter(t=>(activeCategory==="All"||t.cat===activeCategory)&&(t.name+" "+t.desc).toLowerCase().includes(q));
+ $("#publicToolGrid").innerHTML=list.map(t=>`<article class="toolCard"><div class="toolIcon">${t.icon}</div><h3>${t.name}</h3><p>${t.desc}</p><button class="btn secondary small" onclick="openWorkspace('${t.id}')">Open tool →</button></article>`).join("")||'<div class="empty">No tools found.</div>';
+}
+$("#categoryTabs").addEventListener("click",e=>{
+ let b=e.target.closest("[data-cat]");if(!b)return;
+ activeCategory=b.dataset.cat;
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
+ renderPublicTools();
+});
+$("#toolSearch").addEventListener("input",renderPublicTools);
+function toggleMenu(){$("#navlinks").classList.toggle("open")}
+$("#navlinks").addEventListener("click",e=>{if(e.target.closest("a"))$("#navlinks").classList.remove("open")});
+// Set this once on the public launch date (ISO 8601 with timezone). Leave null until launch.
+// Example: const BIZKIT_PROMO_START_AT = "2026-12-10T00:00:00+05:30";
+const BIZKIT_PROMO_START_AT = null;
+const BIZKIT_PROMO_DURATION_MS = 10 * 24 * 60 * 60 * 1000;
+function isBizKitLaunchOfferActive(){
+ if(!BIZKIT_PROMO_START_AT)return false;
+ const start=Date.parse(BIZKIT_PROMO_START_AT);
+ return Number.isFinite(start) && Date.now()>=start && Date.now()<start+BIZKIT_PROMO_DURATION_MS;
+}
+function chooseBizKitDiscount(plan){
+ if(!["starter","pro","elite"].includes(plan)){alert("Please choose a valid BizKit plan.");return;}
+ if(!BIZKIT_PROMO_START_AT){alert("The 10-day launch offer will activate when BizKit's public launch date is configured. No payment has been taken.");return;}
+ if(!isBizKitLaunchOfferActive()){alert("The 10-day launch offer is not currently active. You can choose the 15-day free trial if eligible.");return;}
+ alert("The 50% launch offer is selected for the "+plan.toUpperCase()+" plan. Secure checkout is not connected yet, so no payment or subscription has been created.");
+}
+function renderPrices(){
+ // Subscription prices are intentionally offered in INR for India and USD for all other markets.
+ const isIndia=$("#currency").value==="INR";
+ const prices=isIndia?[199,299,699]:[9,19,29];
+ const symbols=isIndia?"₹":"$";
+ const plans=[
+  {name:"Starter",desc:"For individuals and new businesses",count:12,ids:planFeatureIds.starter},
+  {name:"Pro",desc:"For growing businesses that need more control",count:22,ids:planFeatureIds.pro},
+  {name:"Elite",desc:"All 30 tools for complete business operations",count:30,ids:planFeatureIds.elite}
+ ];
+ const promoActive=isBizKitLaunchOfferActive();
+ const promoStatus=!BIZKIT_PROMO_START_AT?"Available during the first 10 days after launch":(promoActive?"10-day launch offer is LIVE":"10-day launch offer is not active");
+ $("#priceGrid").innerHTML=plans.map((p,i)=>{
+  const annualTotal=prices[i]*12*.8;
+  const equivalentMonthly=prices[i]*.8;
+  const display=yearly?annualTotal:prices[i];
+  const included=p.ids.map(id=>tools.find(t=>t.id===id)?.name).filter(Boolean);
+  const yearlyDetail=yearly?`20% saved · ${symbols}${money(equivalentMonthly)}/month equivalent, billed annually`:"Save 20% with annual billing";
+  const firstPaymentDiscount=display*.5;
+  const offerLine=yearly?"Choose one offer: 15-day free trial OR 50% launch offer":"Choose one offer: 15-day free trial OR 50% launch offer";
+  return `<article class="priceCard ${i===1?"popular":""}">${i===1?'<span class="popularTag">POPULAR</span>':""}<h3>${p.name}</h3><p class="desc">${p.desc}</p><div class="price">${symbols}${money(display)}<small> / ${yearly?"year":"month"}</small></div><div class="annual">${yearly?yearlyDetail:"Flexible monthly billing"}</div><p style="font-size:13px;font-weight:800;color:#16845b">${offerLine}</p><div style="background:#f1f6ff;border:1px solid #dce7ff;border-radius:11px;padding:12px;margin:12px 0"><p style="margin:0 0 8px;font-size:13px;font-weight:800;color:#3458c8">Offer A · 15 Days FREE</p><p style="margin:0 0 9px;font-size:12px;color:#61708a">No payment or card required. One trial per account.</p><button class="btn ${i===1?"primary":"outline"}" onclick="startBizKitTrial('${["starter","pro","elite"][i]}')">Choose 15-day free trial</button></div><div style="background:#fff8e9;border:1px solid #f4dfb5;border-radius:11px;padding:12px;margin:12px 0"><p style="margin:0 0 8px;font-size:13px;font-weight:800;color:#9a6200">Offer B · 50% OFF for 10 days</p><p style="margin:0 0 6px;font-size:12px;color:#765c35">First payment: ${symbols}${money(firstPaymentDiscount)} (${yearly?"annual":"monthly"} billing). Then normal price: ${symbols}${money(display)}.</p><p style="margin:0 0 9px;font-size:11px;color:#8b744e">${promoStatus}. One offer per account.</p><button class="btn outline" onclick="chooseBizKitDiscount('${["starter","pro","elite"][i]}')">Choose 50% launch offer</button></div><p style="font-size:13px;font-weight:800;color:#3458c8">${p.count} included business tools</p><ul>${included.map(x=>`<li>${x}</li>`).join("")}</ul></article>`;
+ }).join("");
+}
+function toggleBilling(){yearly=!yearly;$("#billingSwitch").classList.toggle("year",yearly);renderPrices()}
+function showLegal(title){alert(title+"\n\nThis is a starter website. Please add your final business legal details and have these policies reviewed before launching publicly.")}
+function openWorkspace(toolId){
+ if(typeof requireBizKitAuth==="function" && !requireBizKitAuth(()=>openWorkspace(toolId)))return;
+ $("#landing").classList.add("hide");$("#workspace").classList.add("show");
+ document.body.scrollTop=0;window.scrollTo(0,0);
+ renderSidebar();
+ if(toolId)showTool(toolId);else showDashboard();
+}
+function backHome(){$("#workspace").classList.remove("show");$("#landing").classList.remove("hide");window.scrollTo(0,0)}
+function renderSidebar(){
+ $("#sideTools").innerHTML=tools.map(t=>`<button class="sideLink" data-side="${t.id}" onclick="showTool('${t.id}')">${t.icon} &nbsp; ${t.name}</button>`).join("");
+}
+function setActiveSide(id){
+ document.querySelectorAll("[data-side]").forEach(b=>b.classList.toggle("active",b.dataset.side===id));
+}
+function showDashboard(){
+ currentTool=null;setActiveSide("");
+ let total=tools.reduce((a,t)=>a+getRecords(t.id).length,0);
+ let exp=getRecords("expense").reduce((a,x)=>a+Number(x.amount||0),0);
+ let stock=getRecords("inventory").length;
+ $("#appContent").innerHTML=`
+ <div class="appWelcome"><div><h1 id="dashboardGreeting">Welcome${window.currentProfile?.full_name?" back, "+esc(window.currentProfile.full_name):" to BizKit"} 👋</h1><p>Your business workspace is ready. What would you like to do today?</p></div><button class="btn primary small" onclick="backHome()">Website Home</button></div>
+ <div class="appStats"><div class="appStat"><span>Saved records</span><strong>${total}</strong></div><div class="appStat"><span>Expense entries</span><strong>${getRecords("expense").length}</strong></div><div class="appStat"><span>Products tracked</span><strong>${stock}</strong></div></div>
+ <div class="appPanel"><h2>Explore your business tools</h2><div class="toolGrid">${tools.map(t=>`<article class="toolCard"><div class="toolIcon">${t.icon}</div><h3>${t.name}</h3><p>${t.desc}</p><button class="btn ${planCanUseTool(t.id)?"secondary":"outline"} small" onclick="showTool('${t.id}')">${planCanUseTool(t.id)?"Open tool →":"🔒 View access"}</button></article>`).join("")}</div></div>
+ <div class="appPanel"><h2>Recent activity</h2>${total?tools.flatMap(t=>getRecords(t.id).slice(0,2).map(r=>({tool:t,record:r}))).sort((a,b)=>b.record._id-a.record._id).slice(0,6).map(x=>`<div class="record"><div><strong>${esc(x.record.title||x.record.name||x.record.client||x.tool.name)}</strong><small>${x.tool.name} · ${esc(x.record.date||"Saved record")}</small></div><span>${x.record.amount!=null?formatCurrency(x.record.amount):""}</span></div>`).join(""):'<div class="empty">No saved records yet. Open a tool to create your first record.</div>'}</div>`;
+}
+function showTool(id){
+ if(typeof requireBizKitAuth==="function" && !requireBizKitAuth(()=>showTool(id)))return;
+ let t=tools.find(x=>x.id===id);if(!t)return;
+ if(!planCanUseTool(id)){currentTool=null;setActiveSide(id);showPlanLock(t);return;}
+ currentTool=id;setActiveSide(id);renderCurrent();
+}
+function renderCurrent(){
+ if(!currentTool)return showDashboard();
+ let t=tools.find(x=>x.id===currentTool);
+ $("#appContent").innerHTML=`<div class="appWelcome"><div><h1>${t.icon} ${t.name}</h1><p>${t.desc}</p></div><button class="btn outline small" onclick="showDashboard()">← Overview</button></div><div id="toolArea"></div>`;
+ renderToolBody(t);
+}
+function field(label,name,placeholder="",type="text",extra=""){
+ return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" placeholder="${placeholder}" ${extra}></div>`;
+}
+function selectField(label,name,options){
+ return `<div class="field"><label>${label}</label><select name="${name}">${options.map(x=>`<option>${esc(x)}</option>`).join("")}</select></div>`;
+}
+function textareaField(label,name,placeholder){
+ return `<div class="field full"><label>${label}</label><textarea name="${name}" placeholder="${placeholder}"></textarea></div>`;
+}
+function formHTML(fields,button="Save record",id="dataForm"){
+ return `<form id="${id}" class="toolForm">${fields}<div class="field full"><button class="btn primary" type="submit">${button}</button></div></form>`;
+}
+function recordsHTML(id){
+ let arr=getRecords(id);
+ if(!arr.length)return '<div class="empty">No records saved yet.</div>';
+ return `<div class="recordList">${arr.map(r=>`<div class="record"><div><strong>${esc(r.title||r.name||r.client||r.product||r.task||"Saved record")}</strong><small>${esc(r.date||r.category||r.platform||"Saved")} ${r.amount!=null?" · "+formatCurrency(r.amount):""}</small></div><div class="recordActions"><button onclick="deleteRecord('${id}','${r._id}')">Delete</button></div></div>`).join("")}</div>`;
+}
+function panel(title,body){return `<div class="appPanel"><h2>${title}</h2>${body}</div>`}
+function renderToolBody(t){
+ let id=t.id,area=$("#toolArea"),form="",extra="";
+ const saved=()=>panel("Saved records",recordsHTML(id));
+ if(id==="profit"){
+  form=formHTML(field("Total revenue","revenue","e.g. 50000","number",'min="0" step="any" required')+field("Total costs","cost","e.g. 30000","number",'min="0" step="any" required'),"Calculate profit");
+ }else if(id==="discount"){
+  form=formHTML(field("Original price","price","1000","number",'min="0" step="any" required')+field("Discount (%)","discount","20","number",'min="0" max="100" step="any" required'),"Calculate discount");
+ }else if(id==="sales"){
+  form=formHTML(field("Product / service","product","Product name")+field("Quantity sold","quantity","10","number",'min="0" step="any" required')+field("Selling price per unit","price","500","number",'min="0" step="any" required'),"Calculate sales");
+ }else if(id==="tax"){
+  const amount=number(d,"amount"),rate=number(d,"rate");
+  if(rate<0||rate>100)return toast("Enter a tax rate from 0 to 100.");
+  const taxAmount=d.mode==="Tax included in amount"?amount*rate/(100+rate):amount*rate/100;
+  const base=d.mode==="Tax included in amount"?amount-taxAmount:amount;
+  const total=d.mode==="Tax included in amount"?amount:amount+taxAmount;
+  output(`Taxable amount: ${formatCurrency(base)}\\nTax rate: ${rate}%\\nTax amount: ${formatCurrency(taxAmount)}\\nTotal amount: ${formatCurrency(total)}`);
+ }else if(id==="pricingcalc"){
+  form=formHTML(field("Product name","product","Product name")+field("Cost per unit","cost","100","number",'min="0" step="any" required')+field("Desired profit margin (%)","margin","30","number",'min="0" max="99.99" step="any" required'),"Calculate selling price");
+ }else if(id==="budget"){
+  form=formHTML(field("Total marketing budget","budget","10000","number",'min="0" step="any" required')+field("Social media allocation (%)","social","40","number",'min="0" max="100" required')+field("Advertising allocation (%)","ads","40","number",'min="0" max="100" required')+field("Other allocation (%)","other","20","number",'min="0" max="100" required'),"Split budget");
+ }else if(id==="invoice"||id==="quote"){
+  form=formHTML(field("Your business name","business","Your business") +field("Client name","client","Client name","text",'required')+field("Document number","number",id==="invoice"?"INV-001":"QUO-001")+field("Date","date", "", "date",'required')+field("Item / service","item","Description",'text','required')+field("Quantity","quantity","1","number",'min="0.01" step="any" required')+field("Unit price","price","1000","number",'min="0" step="any" required')+field("Tax (%)","tax","0","number",'min="0" step="any"'),id==="invoice"?"Create invoice":"Create quotation");
+ }else if(id==="expense"){
+  form=formHTML(field("Expense title","title","e.g. Office rent","text",'required')+field("Amount","amount","500","number",'min="0.01" step="any" required')+selectField("Category","category",["Office","Marketing","Travel","Software","Salary","Other"])+field("Date","date","","date"),"Save expense");
+ }else if(id==="inventory"){
+  form=formHTML(field("Product name","product","Product name","text",'required')+field("SKU / Code","sku","Optional code")+field("Quantity in stock","quantity","10","number",'min="0" step="1" required')+field("Unit cost","cost","100","number",'min="0" step="any"')+field("Selling price","price","150","number",'min="0" step="any"'),"Add product");
+ }else if(id==="task"){
+  form=formHTML(field("Task title","task","What needs to be done?","text",'required')+field("Due date","date","","date")+selectField("Priority","priority",["Normal","High","Low"]),"Add task");
+ }else if(id==="checklist"){
+  form=formHTML(field("Checklist item","task","e.g. Register business","text",'required')+selectField("Category","category",["Launch","Finance","Marketing","Operations","Other"]),"Add checklist item");
+ }else if(id==="social"){
+  form=formHTML(field("Post title","title","Post idea","text",'required')+selectField("Platform","platform",["Instagram","Facebook","LinkedIn","X","YouTube","Other"])+field("Publish date","date","","date")+textareaField("Caption / notes","notes","Write your content idea..."),"Save content plan");
+ }else if(id==="name"){
+  form=formHTML(field("Business industry","industry","e.g. fashion, food, technology","text",'required')+field("Keyword","keyword","e.g. bright, smart, fresh"),"Generate names");
+ }else if(id==="plan"){
+  form=formHTML(field("Business name","business","Your business","text",'required')+field("Industry","industry","e.g. retail","text",'required')+field("Target customers","customers","Who will buy?")+field("Main product or service","product","What do you sell?")+field("Revenue goal","goal","e.g. 100,000 per month")+textareaField("Business idea / strategy","strategy","Describe your business idea..."),"Create business plan");
+ }else if(id==="proposal"){
+  form=formHTML(field("Your business","business","Your company","text",'required')+field("Client name","client","Client name","text",'required')+field("Project title","project","Project name","text",'required')+field("Proposed price","price","e.g. 25000")+textareaField("Project description","description","What will you deliver?")+textareaField("Timeline / deliverables","timeline","Describe the timeline and deliverables..."),"Create proposal");
+ }else if(id==="crm"){
+  form=formHTML(field("Customer name","name","Full name","text",'required')+field("Email","email","customer@example.com","email")+field("Phone","phone","+91...")+field("Company","company","Company name")+textareaField("Notes","notes","Customer preferences or history..."),"Save customer");
+ }else if(id==="leads"){
+  form=formHTML(field("Lead / contact name","name","Contact name","text",'required')+field("Company","company","Company name")+field("Potential value","value","0","number",'min="0" step="any"')+selectField("Sales stage","stage",["New","Contacted","Qualified","Proposal sent","Won","Lost"])+field("Next follow-up","followup","","date"),"Save lead");
+ }else if(id==="appointments"){
+  form=formHTML(field("Client name","client","Client name","text",'required')+field("Appointment date","date","","date",'required')+field("Appointment time","time","","time")+field("Purpose","purpose","Meeting purpose")+field("Contact","contact","Email or phone"),"Save appointment");
+ }else if(id==="analytics"){
+  form=`<p style="color:var(--muted);font-size:13px">Create a summary from records saved in your BizKit workspace.</p><button class="btn primary" type="button" onclick="runBusinessAnalytics()">Generate business report</button>`;
+ }else if(id==="cashflow"){
+  form=formHTML(selectField("Entry type","entryType",["Income","Expense"])+field("Description","title","e.g. Client payment","text",'required')+field("Amount","amount","0","number",'min="0.01" step="any" required')+field("Date","date","","date",'required')+field("Category","category","Sales, rent, salary..."),"Save cash flow entry");
+ }else if(id==="contract"){
+  form=formHTML(field("Your business","business","Business name","text",'required')+field("Client / other party","client","Client name","text",'required')+field("Contract title","title","Service agreement","text",'required')+field("Start date","date","","date")+field("Contract value","value","0","number",'min="0" step="any')+textareaField("Scope and terms","terms","Describe scope, payment terms and responsibilities..."),"Save contract draft");
+ }else if(id==="purchase"){
+  form=formHTML(field("Supplier name","supplier","Supplier","text",'required')+field("Purchase order number","number","PO-001","text",'required')+field("Product / item","item","Item name","text",'required')+field("Quantity","quantity","1","number",'min="1" step="1" required')+field("Unit cost","cost","0","number",'min="0" step="any')+field("Expected delivery","date","","date"),"Save purchase order");
+ }else if(id==="recurring"){
+  form=formHTML(field("Client name","client","Client name","text",'required')+field("Invoice amount","amount","0","number",'min="0.01" step="any" required')+selectField("Frequency","frequency",["Weekly","Monthly","Quarterly","Yearly"])+field("Next invoice date","date","","date",'required')+field("Description","description","Recurring service"),"Save recurring invoice plan");
+ }else if(id==="team"){
+  form=formHTML(field("Team member name","name","Full name","text",'required')+field("Email","email","member@company.com","email")+selectField("Role","role",["Owner","Manager","Sales","Finance","Operations","Other"])+field("Phone","phone","Optional")+selectField("Status","status",["Active","Invited","Inactive"]),"Save team member");
+ }else if(id==="email"){
+  form=formHTML(field("Campaign name","title","Campaign title","text",'required')+field("Audience","audience","Who should receive this?")+field("Subject line","subject","Email subject","text",'required')+textareaField("Email draft","body","Write your email content...")+field("Planned send date","date","","date"),"Save campaign draft");
+ }else if(id==="support"){
+  form=formHTML(field("Customer name","customer","Customer name","text",'required')+field("Contact","contact","Email or phone")+field("Issue title","title","Short issue summary","text",'required')+selectField("Priority","priority",["Normal","High","Urgent"])+selectField("Status","status",["Open","In progress","Waiting","Resolved"])+textareaField("Issue details","details","Describe the issue..."),"Create support ticket");
+ }else if(id==="documents"){
+  form=formHTML(field("Document name","title","Document title","text",'required')+selectField("Document type","type",["Invoice","Contract","Receipt","Proposal","License","Other"])+field("Reference / file link","link","Paste a file link if available")+field("Date","date","","date")+textareaField("Notes","notes","Document details or storage location..."),"Save document reference");
+ }else if(id==="portal"){
+  form=formHTML(field("Client name","client","Client name","text",'required')+field("Project","project","Project name","text",'required')+selectField("Project status","status",["Not started","In progress","Waiting for client","Completed"])+field("Last updated","date","","date")+textareaField("Client update","update","Progress update or shared note..."),"Save client update");
+ }else if(id==="workflow"){
+  form=formHTML(field("Workflow name","title","e.g. New client onboarding","text",'required')+selectField("When should it start?","trigger",["New lead added","Invoice created","Task due","Appointment booked","Manual start"])+field("Next action","action","e.g. Send a follow-up reminder")+field("Responsible person","owner","Name or role")+field("Review date","date","","date")+selectField("Status","status",["Draft","Active plan","Paused"]),"Save workflow plan");
+ }else if(id==="tax"){
+  form=formHTML(field("Taxable amount","amount","10000","number",'min="0" step="any" required')+field("Tax rate (%)","rate","18","number",'min="0" max="100" step="any" required')+selectField("Calculation","mode",["Add tax to amount","Tax included in amount"]),"Calculate tax");
+
+ }
+ area.innerHTML=panel("Create new entry",form)+(id==="invoice"||id==="quote"?"":saved())+`<div id="toolResult"></div>`;
+ const dataForm=$("#dataForm");if(dataForm)dataForm.addEventListener("submit",e=>handleToolSubmit(e,id));
+}
+function runBusinessAnalytics(){
+ const expenseTotal=getRecords("expense").reduce((a,x)=>a+Number(x.amount||0),0);
+ const cash=getRecords("cashflow");
+ const income=cash.filter(x=>x.entryType==="Income").reduce((a,x)=>a+Number(x.amount||0),0);
+ const cashOut=cash.filter(x=>x.entryType==="Expense").reduce((a,x)=>a+Number(x.amount||0),0);
+ output(`Business activity summary\\n\\nInvoices saved: ${getRecords("invoice").length}\\nQuotations saved: ${getRecords("quote").length}\\nCustomers in CRM: ${getRecords("crm").length}\\nLeads tracked: ${getRecords("leads").length}\\nExpense tracker total: ${formatCurrency(expenseTotal)}\\nCash flow income: ${formatCurrency(income)}\\nCash flow expenses: ${formatCurrency(cashOut)}\\nCash flow net: ${formatCurrency(income-cashOut)}\\n\\nNote: This report uses only records entered in BizKit.`);
+}
+function formData(form){return Object.fromEntries(new FormData(form).entries())}
+function number(d,k){return Number(d[k]||0)}
+function output(html){$("#toolResult").innerHTML=panel("Result",`<div class="result">${html}</div><button class="btn outline small" style="margin-top:12px" onclick="copyResult()">Copy result</button>`)}
+function copyResult(){let el=$("#toolResult .result");if(el)navigator.clipboard?.writeText(el.innerText).then(()=>toast("Copied to clipboard")).catch(()=>toast("Copy is not available in this browser"))}
+function handleToolSubmit(e,id){
+ e.preventDefault();
+ if(typeof requireBizKitAuth==="function"&&!requireBizKitAuth())return;
+ if(!planCanUseTool(id)){const tool=tools.find(x=>x.id===id);if(tool)showPlanLock(tool);return;}
+ let d=formData(e.target);
+ if(id==="profit"){
+  let revenue=number(d,"revenue"),cost=number(d,"cost"),profit=revenue-cost,margin=revenue?profit/revenue*100:0;
+  output(`Revenue: ${formatCurrency(revenue)}\nCosts: ${formatCurrency(cost)}\nNet profit: ${formatCurrency(profit)}\nProfit margin: ${margin.toFixed(2)}%`);
+ }else if(id==="discount"){
+  let p=number(d,"price"),v=number(d,"discount");if(v>100)return toast("Discount cannot exceed 100%.");
+  output(`Original price: ${formatCurrency(p)}\nDiscount: ${v}%\nYou save: ${formatCurrency(p*v/100)}\nFinal price: ${formatCurrency(p*(1-v/100))}`);
+ }else if(id==="sales"){
+  let total=number(d,"quantity")*number(d,"price");output(`Product: ${esc(d.product)}\nQuantity: ${d.quantity}\nTotal sales: ${formatCurrency(total)}`);
+ }else if(id==="pricingcalc"){
+  let c=number(d,"cost"),m=number(d,"margin");if(m>=100)return toast("Margin must be less than 100%.");
+  let p=c/(1-m/100);output(`Product: ${esc(d.product)}\nCost: ${formatCurrency(c)}\nSelling price: ${formatCurrency(p)}\nProfit per unit: ${formatCurrency(p-c)}\nProfit margin: ${m}%`);
+ }else if(id==="budget"){
+  let total=number(d,"social")+number(d,"ads")+number(d,"other");if(total>100)return toast("Your allocations cannot total more than 100%.");
+  let b=number(d,"budget");output(`Total budget: ${formatCurrency(b)}\nSocial media: ${formatCurrency(b*number(d,"social")/100)}\nAdvertising: ${formatCurrency(b*number(d,"ads")/100)}\nOther: ${formatCurrency(b*number(d,"other")/100)}\nUnallocated: ${formatCurrency(b*(100-total)/100)}`);
+ }else if(id==="name"){
+  let a=d.industry.trim().split(/\s+/).filter(Boolean),k=d.keyword.trim();
+  if(!a.length)return toast("Enter an industry.");
+  let words=["Nova","Nexa","Bloom","Bright","Orbit","Peak","Urban","Spark","Vertex","Craft","Nest","Loom","Pilot","Vivid","Horizon","Fusion"];
+  let base=a[0].charAt(0).toUpperCase()+a[0].slice(1);
+  let names=[...words.slice(0,8).map(w=>w+base),...words.slice(8,13).map(w=>base+w),k?`${k} ${base}`:"The "+base+" Studio",base+" Works",base+" Hub"];
+  output("Business name ideas:\n\n"+names.map((n,i)=>(i+1)+". "+esc(n)).join("\n")+"\n\nCheck domain availability and trademarks before choosing a name.");
+ }else if(id==="plan"){
+  let text=`BUSINESS PLAN\n\nBusiness: ${d.business}\nIndustry: ${d.industry}\nTarget customers: ${d.customers}\nProduct / service: ${d.product}\nRevenue goal: ${d.goal}\n\nBUSINESS STRATEGY\n${d.strategy}\n\nMARKETING\nIdentify your ideal customers, choose suitable marketing channels, set a monthly marketing budget and measure results.\n\nOPERATIONS\nPlan suppliers, daily operations, customer service and record keeping.\n\nFINANCIAL PLANNING\nEstimate startup costs, monthly expenses, pricing, expected sales and break-even point.\n\nNEXT STEPS\n1. Validate demand.\n2. Research competitors.\n3. Test your offer.\n4. Track revenue and expenses.\n5. Improve using customer feedback.`;
+  addRecord(id,{title:d.business,date:new Date().toLocaleDateString(),text});output(esc(text));
+ }else if(id==="proposal"){
+  let text=`BUSINESS PROPOSAL\n\nPrepared by: ${d.business}\nPrepared for: ${d.client}\nProject: ${d.project}\nProposed price: ${d.price}\n\nPROJECT DESCRIPTION\n${d.description}\n\nTIMELINE & DELIVERABLES\n${d.timeline}\n\nNEXT STEPS\nReview the proposal, confirm the scope and agree on the project start date.\n\nThank you for considering this proposal.`;
+  addRecord(id,{title:d.project,date:new Date().toLocaleDateString(),text});output(esc(text));
+ }else if(id==="invoice"||id==="quote"){
+  let qty=number(d,"quantity"),price=number(d,"price"),subtotal=qty*price,tax=subtotal*number(d,"tax")/100,total=subtotal+tax;
+  let title=id==="invoice"?"INVOICE":"QUOTATION";
+  let html=`<div style="background:white;color:#17233d;padding:24px;border-radius:9px"><h1 style="color:#345bd1">${title}</h1><h3>${esc(d.business)}</h3><p>Document no: ${esc(d.number)}<br>Date: ${esc(d.date)}</p><hr><p><b>Bill to:</b> ${esc(d.client)}</p><table style="width:100%;border-collapse:collapse;text-align:left"><tr><th style="padding:8px;border-bottom:1px solid #ddd">Item</th><th>Qty</th><th>Price</th><th>Total</th></tr><tr><td style="padding:8px">${esc(d.item)}</td><td>${qty}</td><td>${formatCurrency(price)}</td><td>${formatCurrency(subtotal)}</td></tr></table><hr><p>Subtotal: ${formatCurrency(subtotal)}<br>Tax: ${formatCurrency(tax)}<br><b>Grand total: ${formatCurrency(total)}</b></p></div>`;
+  $("#toolResult").innerHTML=panel("Document preview",`<div id="printArea">${html}</div><button class="btn primary" style="margin-top:15px" onclick="printDocument()">Print / Save PDF</button>`);
+  addRecord(id,{title:d.number||title,client:d.client,date:d.date,amount:total});
+ }else{
+  let title=d.title||d.task||d.product||d.project||d.business||d.client||d.name||d.customer||d.supplier||d.item||"Saved record";
+  if((id==="expense"||id==="cashflow")&&number(d,"amount")<=0)return toast("Enter a valid amount.");
+  addRecord(id,{...d,title,date:d.date||new Date().toLocaleDateString()});
+  toast("Record saved successfully.");
+  renderCurrent();
+ }
+}
+function printDocument(){
+ let content=$("#printArea")?.innerHTML;if(!content)return;
+ let w=window.open("","_blank");if(!w){toast("Please allow pop-ups to print.");return}
+ w.document.write(`<!DOCTYPE html><html><head><title>BizKit Document</title><meta name="viewport" content="width=device-width"><style>body{font-family:Arial,sans-serif;padding:35px;color:#17233d}table{margin-top:20px}th,td{padding:10px;border-bottom:1px solid #ddd}h1{color:#345bd1}</style></head><body>${content}<script>window.onload=()=>window.print()<\/script></body></html>`);
+ w.document.close();
+}
+$("#year").textContent=new Date().getFullYear();
+renderPublicTools();renderPrices();
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged,
+  sendPasswordResetEmail, updateProfile
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+  getDatabase, ref, get, set
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDfEFs0duZafhEmO29nWiP2aLz1dVf3p78",
+  authDomain: "bizkit-ed7cb.firebaseapp.com",
+  databaseURL: "https://bizkit-ed7cb-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "bizkit-ed7cb",
+  storageBucket: "bizkit-ed7cb.firebasestorage.app",
+  messagingSenderId: "542319484967",
+  appId: "1:542319484967:web:5c8804d22b131d8127ae02",
+  measurementId: "G-HFRD4WL5SX"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+const googleProvider = new GoogleAuthProvider();
+
+window.currentSession = null;
+window.currentProfile = null;
+window.currentSubscription = null;
+window.bizkitFirebaseReady = false;
+let authMode = "login";
+let authReady = false;
+let pendingAuthAction = null;
+let authBusy = false;
+
+const BIZKIT_TRIAL_API = "https://bizkit-trial-backend.abhishek42186.workers.dev/api/trial/start";
+
+async function startBizKitTrial(plan){
+  if(!auth.currentUser){
+    window.requireBizKitAuth(()=>startBizKitTrial(plan));
+    return;
+  }
+  if(!["starter","pro","elite"].includes(plan)){
+    window.alert("Please choose a valid BizKit plan.");
+    return;
+  }
+  const buttons=[...document.querySelectorAll("#priceGrid button")];
+  buttons.forEach(b=>b.disabled=true);
+  try{
+    // Send the signed-in Firebase user's ID token; the Worker verifies identity server-side.
+    const idToken=await auth.currentUser.getIdToken();
+    const response=await fetch(BIZKIT_TRIAL_API,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":`Bearer ${idToken}`
+      },
+      body:JSON.stringify({plan})
+    });
+    const raw=await response.text();
+    let data={};
+    try{data=raw?JSON.parse(raw):{};}catch{data={error:raw||"The trial server returned an unreadable response."};}
+    if(!response.ok){
+      throw new Error(data.error||data.message||`Trial request failed (HTTP ${response.status}).`);
+    }
+    const subscription=data.subscription||data.data?.subscription||data;
+    if(!subscription||typeof subscription!=="object"){
+      throw new Error("The server response did not include subscription details.");
+    }
+    window.currentSubscription=subscription;
+    window.alert(`Your ${plan.toUpperCase()} 15-day free trial request was successful. No payment was taken. You selected the free-trial offer; the 50% launch offer is separate and cannot be combined.`);
+    if(typeof window.renderCurrent==="function")window.renderCurrent();
+    if(typeof window.showDashboard==="function")window.openWorkspace();
+  }catch(error){
+    console.error("BizKit trial activation failed:",error);
+    const msg=error?.message||"Trial could not be started. Please try again later.";
+    window.alert(msg+"\n\nIf this continues, check the Cloudflare Worker logs and Firebase configuration. No payment was taken.");
+  }finally{
+    buttons.forEach(b=>b.disabled=false);
+  }
+}
+window.startBizKitTrial=startBizKitTrial;
+
+function currentUser(){ return auth.currentUser; }
+function sessionFromUser(user){
+  if(!user) return null;
+  const profile = window.currentProfile || {};
+  return {user:{
+    id:user.uid, uid:user.uid, email:user.email || "",
+    displayName:user.displayName || profile.full_name || "",
+    user_metadata:{
+      full_name:profile.full_name || user.displayName || "",
+      business_name:profile.business_name || "",
+      business_role:profile.business_role || "",
+      business_type:profile.business_type || "",
+      preferred_currency:profile.preferred_currency || "INR",
+      bizkit_onboarding_complete:profile.bizkit_onboarding_complete === true
+    }
+  }};
+}
+function setAuthMessage(message,isError=false){
+  const box=document.querySelector("#authMessage"); if(!box)return;
+  box.textContent=message;box.classList.add("show");
+  box.style.background=isError?"#fff0f0":"#eef3ff";
+  box.style.color=isError?"#b63242":"#3458c8";
+}
+function clearAuthMessage(){
+  const box=document.querySelector("#authMessage");if(!box)return;
+  box.classList.remove("show");box.textContent="";
+}
+function requireBizKitAuth(action){
+  if(authReady && auth.currentUser) return true;
+  pendingAuthAction=action||null;
+  window.openAuth("login");
+  setAuthMessage(authReady?"Please log in or create an account to use BizKit tools.":"Checking your secure session…");
+  return false;
+}
+function continuePendingAction(){
+  const action=pendingAuthAction;pendingAuthAction=null;
+  if(action && auth.currentUser){window.closeAuth();action();}
+}
+async function loadBizKitProfile(user){
+  if(!user)return;
+  const fallback={
+    full_name:user.displayName||"",email:user.email||"",plan:null,subscription:null,
+    business_name:"",business_role:"",business_type:"",
+    preferred_currency:"INR",bizkit_onboarding_complete:false
+  };
+  try{
+    const snap=await get(ref(db,`users/${user.uid}/profile`));
+    window.currentProfile=snap.exists()?{...fallback,...snap.val()}:fallback;
+    if(!snap.exists()) await set(ref(db,`users/${user.uid}/profile`),fallback);
+    // Subscription is stored separately so Firebase rules can make it read-only to clients.
+    const subscriptionSnap=await get(ref(db,`users/${user.uid}/subscription`));
+    window.currentSubscription=subscriptionSnap.exists()?subscriptionSnap.val():null;
+  }catch(error){
+    console.error("BizKit profile read failed:",error);
+    window.currentProfile=fallback;
+    window.currentSubscription=null;
+    setAuthMessage("Signed in, but your profile could not be loaded from the database. Check your Realtime Database rules and connection.",true);
+  }
+  window.currentSession=sessionFromUser(user);
+}
+async function syncUserRecords(){
+  const user=auth.currentUser;
+  window.bizkitUserId=user?.uid||null;
+  if(!user){window.records={};return;}
+  try{
+    const snap=await get(ref(db,`users/${user.uid}/records`));
+    if(snap.exists()){
+      window.records=snap.val()||{};
+      const key="bizkit_records_"+user.uid;
+      localStorage.setItem(key,JSON.stringify(window.records));
+    }else{
+      // Migrate any records already stored locally for this account to the cloud.
+      const key="bizkit_records_"+user.uid;
+      window.records=JSON.parse(localStorage.getItem(key)||"{}");
+      if(Object.keys(window.records).length) await set(ref(db,`users/${user.uid}/records`),window.records);
+    }
+  }catch(error){
+    console.error("BizKit records sync failed:",error);
+    const key="bizkit_records_"+user.uid;
+    try{window.records=JSON.parse(localStorage.getItem(key)||"{}");}catch(_){window.records={};}
+    toast("Cloud records could not be loaded. Check your database rules or connection.");
+  }
+}
+window.bizkitSaveRecords=async function(data){
+  const user=auth.currentUser;if(!user)return;
+  try{await set(ref(db,`users/${user.uid}/records`),data);}
+  catch(error){console.error("Cloud save failed:",error);toast("Could not sync records to cloud. Your browser copy is saved.");}
+};
+function refreshAuthUI(){
+  const signedIn=!!auth.currentUser;
+  const loginBtn=document.querySelector("#navLoginBtn"),signupBtn=document.querySelector("#navSignupBtn");
+  if(loginBtn){loginBtn.textContent=signedIn?"My workspace":"Log in";loginBtn.onclick=signedIn?()=>window.openWorkspace():()=>window.openAuth("login");}
+  if(signupBtn){signupBtn.textContent=signedIn?"Log out":"Sign up";signupBtn.onclick=signedIn?()=>window.signOutBizKit():()=>window.openAuth("signup");}
+  const who=document.querySelector("#workspaceUser");
+  if(who)who.textContent=window.currentProfile?.full_name||auth.currentUser?.email||"Your workspace";
+}
+async function sendPasswordReset(){
+  const email=document.querySelector("#authEmail").value.trim();
+  if(!email){setAuthMessage("Enter your email address first, then choose Forgot password.",true);document.querySelector("#authEmail").focus();return;}
+  try{await sendPasswordResetEmail(auth,email);setAuthMessage("Password reset email sent. Check your inbox and spam folder.");}
+  catch(error){setAuthMessage(error.message||"Could not send the reset email.",true);}
+}
+async function signInWithGoogle(){
+  const btn=document.querySelector("#googleAuthBtn");btn.disabled=true;btn.textContent="Connecting to Google…";
+  try{
+    await signInWithPopup(auth,googleProvider);
+    await finishSignIn();
+  }catch(error){
+    console.error("Google sign-in failed:",error);
+    setAuthMessage(error.message||"Google sign-in failed. Check that Google is enabled in Firebase Authentication.",true);
+  }finally{btn.disabled=false;btn.innerHTML="🌐 &nbsp; Continue with Google";}
+}
+async function finishSignIn(){
+  const user=auth.currentUser;if(!user)return;
+  await loadBizKitProfile(user);
+  await syncUserRecords();
+  refreshAuthUI();window.closeAuth();
+  toast("Welcome to BizKit!");
+  continuePendingAction();window.maybeShowOnboarding();
+}
+async function handleAuthSubmit(event){
+  event.preventDefault();if(authBusy)return;
+  const email=document.querySelector("#authEmail").value.trim();
+  const password=document.querySelector("#authPassword").value;
+  const fullName=document.querySelector("#authFullName").value.trim();
+  const submit=document.querySelector("#authSubmit");
+  authBusy=true;submit.disabled=true;
+  submit.textContent=authMode==="login"?"Signing you in…":"Creating your account…";
+  try{
+    if(authMode==="signup"){
+      const credential=await createUserWithEmailAndPassword(auth,email,password);
+      if(fullName) await updateProfile(credential.user,{displayName:fullName});
+      window.currentProfile={full_name:fullName,email,business_name:"",business_role:"",business_type:"",preferred_currency:"INR",bizkit_onboarding_complete:false};
+      await set(ref(db,`users/${credential.user.uid}/profile`),window.currentProfile);
+    }else{
+      await signInWithEmailAndPassword(auth,email,password);
+    }
+    await finishSignIn();
+  }catch(error){
+    console.error("BizKit Firebase authentication error:",error);
+    let message=error.message||"Something went wrong. Please try again.";
+    if(error.code==="auth/email-already-in-use")message="This email already has an account. Please log in instead.";
+    if(error.code==="auth/weak-password")message="Password should be at least 6 characters.";
+    if(error.code==="auth/invalid-credential"||error.code==="auth/wrong-password")message="Email or password is incorrect.";
+    if(error.code==="auth/unauthorized-domain")message="This website domain is not authorized. Add it in Firebase Authentication → Settings → Authorized domains.";
+    setAuthMessage(message,true);
+  }finally{
+    authBusy=false;submit.disabled=false;
+    submit.textContent=authMode==="login"?"Log in to BizKit":"Create my account";
+  }
+}
+async function signOutBizKit(){
+  try{await signOut(auth);window.currentSession=null;window.currentProfile=null;window.currentSubscription=null;window.bizkitUserId=null;window.records={};refreshAuthUI();window.backHome();toast("You have been securely logged out.");}
+  catch(error){toast(error.message||"Could not log out.");}
+}
+function maybeShowOnboarding(){
+  const user=auth.currentUser;if(!user)return;
+  const done=window.currentProfile?.bizkit_onboarding_complete===true;
+  if(done)return;
+  document.querySelector("#businessName").value=window.currentProfile?.business_name||"";
+  document.querySelector("#businessCurrency").value=window.currentProfile?.preferred_currency||"INR";
+  document.querySelector("#onboardOverlay").classList.add("show");
+  document.body.style.overflow="hidden";
+}
+function skipOnboarding(){
+  document.querySelector("#onboardOverlay").classList.remove("show");document.body.style.overflow="";
+}
+document.querySelector("#onboardForm").addEventListener("submit",async e=>{
+  e.preventDefault();const user=auth.currentUser;if(!user)return;
+  const businessName=document.querySelector("#businessName").value.trim();
+  if(!businessName){document.querySelector("#businessName").focus();return;}
+  const profile={
+    ...(window.currentProfile||{}),full_name:window.currentProfile?.full_name||user.displayName||"",
+    email:user.email||"",business_name:businessName,
+    business_role:document.querySelector("#businessRole").value,
+    business_type:document.querySelector("#businessType").value,
+    preferred_currency:document.querySelector("#businessCurrency").value,
+    bizkit_onboarding_complete:true
+  };
+  try{
+    await set(ref(db,`users/${user.uid}/profile`),profile);
+    window.currentProfile=profile;window.currentSession=sessionFromUser(user);
+    skipOnboarding();toast("Your workspace is personalized. Let's get things done!");
+    refreshAuthUI();if(document.querySelector("#workspace.show"))window.showDashboard();
+  }catch(error){toast("Could not save your profile: "+error.message);}
+});
+function openAccount(){
+  if(!requireBizKitAuth(()=>openAccount()))return;
+  const user=auth.currentUser;
+  const name=window.currentProfile?.full_name||user.email||"BizKit member";
+  const email=user.email||"";
+  const business=window.currentProfile?.business_name||"";
+  const plan=hasVerifiedSubscription()?currentPlan():"no active subscription";
+  document.querySelector("#appContent").innerHTML=`
+  <div class="appWelcome"><div><h1>Account & settings</h1><p>Manage your profile and workspace preferences.</p></div><button class="btn outline small" onclick="showDashboard()">← Overview</button></div>
+  <div class="appPanel"><h2>Your account</h2><div class="record"><div><strong>${window.esc(name)}</strong><small>${window.esc(email)}</small></div><span class="accountPill">${window.esc(plan.toUpperCase())}</span></div></div>
+  <div class="appPanel"><h2>Business profile</h2><form id="profileForm" class="toolForm">
+  <div class="field"><label>Full name</label><input name="full_name" value="${window.esc(window.currentProfile?.full_name||user.displayName||"")}" required></div>
+  <div class="field"><label>Business name</label><input name="business_name" value="${window.esc(business)}" placeholder="Your business"></div>
+  <div class="field"><label>Preferred currency</label><select name="preferred_currency"><option value="USD" ${window.currentProfile?.preferred_currency==="USD"?"selected":""}>USD · $</option><option value="INR" ${window.currentProfile?.preferred_currency==="INR"?"selected":""}>INR · ₹</option><option value="EUR" ${window.currentProfile?.preferred_currency==="EUR"?"selected":""}>EUR · €</option><option value="GBP" ${window.currentProfile?.preferred_currency==="GBP"?"selected":""}>GBP · £</option><option value="CAD" ${window.currentProfile?.preferred_currency==="CAD"?"selected":""}>CAD · $</option><option value="AUD" ${window.currentProfile?.preferred_currency==="AUD"?"selected":""}>AUD · $</option><option value="SGD" ${window.currentProfile?.preferred_currency==="SGD"?"selected":""}>SGD · $</option><option value="AED" ${window.currentProfile?.preferred_currency==="AED"?"selected":""}>AED</option><option value="NZD" ${window.currentProfile?.preferred_currency==="NZD"?"selected":""}>NZD · $</option></select></div>
+  <div class="field full"><button class="btn primary" type="submit">Save profile</button></div></form></div>
+  <div class="appPanel"><h2>Security</h2><p style="color:var(--muted);font-size:13px">Change your password using the secure reset email sent to your account.</p><button class="btn outline" onclick="requestAccountPasswordReset()">Send password reset email</button> <button class="btn outline" onclick="signOutBizKit()">Log out</button></div>`;
+  document.querySelector("#profileForm").addEventListener("submit",saveAccountProfile);
+}
+async function saveAccountProfile(e){
+  e.preventDefault();const user=auth.currentUser;if(!user)return;
+  const fd=new FormData(e.target);
+  const full_name=String(fd.get("full_name")||"").trim();
+  const business_name=String(fd.get("business_name")||"").trim();
+  const preferred_currency=String(fd.get("preferred_currency")||window.currentProfile?.preferred_currency||"INR");
+  try{
+    await updateProfile(user,{displayName:full_name});
+    const profile={...(window.currentProfile||{}),full_name,business_name,preferred_currency,email:user.email||""};
+    await set(ref(db,`users/${user.uid}/profile`),profile);
+    window.currentProfile=profile;window.currentSession=sessionFromUser(user);
+    refreshAuthUI();toast("Profile updated successfully.");openAccount();
+  }catch(error){toast("Profile update failed: "+error.message);}
+}
+async function requestAccountPasswordReset(){
+  const email=auth.currentUser?.email;if(!email)return;
+  try{await sendPasswordResetEmail(auth,email);toast("Password reset email sent. Check your inbox.");}
+  catch(error){toast(error.message||"Could not send reset email.");}
+}
+function setAuthMode(mode){
+  authMode=mode==="signup"?"signup":"login";
+  document.querySelector("#loginTab").classList.toggle("active",authMode==="login");
+  document.querySelector("#signupTab").classList.toggle("active",authMode==="signup");
+  document.querySelector("#authTitle").textContent=authMode==="login"?"Welcome back":"Create your BizKit account";
+  document.querySelector("#authSubtitle").textContent=authMode==="login"?"Log in to pick up where you left off.":"Create your BizKit account and choose a paid plan to unlock the tools included with it.";
+  document.querySelector("#fullNameWrap").classList.toggle("hidden",authMode!=="signup");
+  document.querySelector("#authFullName").required=authMode==="signup";
+  document.querySelector("#authPassword").autocomplete=authMode==="login"?"current-password":"new-password";
+  document.querySelector("#authSubmit").textContent=authMode==="login"?"Log in to BizKit":"Create my account";
+  document.querySelector("#forgotWrap").classList.toggle("hidden",authMode!=="login");
+  clearAuthMessage();
+}
+function openAuth(mode="login"){
+  setAuthMode(mode);document.querySelector("#authOverlay").classList.add("show");
+  document.body.style.overflow="hidden";setTimeout(()=>document.querySelector("#authEmail").focus(),80);
+}
+function closeAuth(){
+  document.querySelector("#authOverlay").classList.remove("show");document.body.style.overflow="";
+}
+function togglePassword(){
+  const input=document.querySelector("#authPassword"),btn=document.querySelector(".passwordToggle");
+  const show=input.type==="password";input.type=show?"text":"password";btn.textContent=show?"Hide":"Show";
+}
+document.querySelector("#authForm").addEventListener("submit",handleAuthSubmit);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector("#authOverlay").classList.contains("show"))closeAuth();});
+
+// Keep inline HTML handlers and the existing classic-script workspace connected.
+Object.assign(window,{
+  requireBizKitAuth,continuePendingAction,setAuthMessage,clearAuthMessage,
+  sendPasswordReset,signInWithGoogle,handleAuthSubmit,signOutBizKit,
+  maybeShowOnboarding,skipOnboarding,openAccount,saveAccountProfile,
+  requestAccountPasswordReset,setAuthMode,openAuth,closeAuth,togglePassword
+});
+
+onAuthStateChanged(auth,async user=>{
+  try{
+    if(user){
+      await loadBizKitProfile(user);
+      await syncUserRecords();
+      refreshAuthUI();
+      if(authReady)maybeShowOnboarding();
+    }else{
+      window.currentSession=null;window.currentProfile=null;window.currentSubscription=null;window.bizkitUserId=null;window.records={};
+      refreshAuthUI();
+      if(authReady)window.backHome();
+    }
+  }catch(error){console.error("Firebase session initialization failed:",error);setAuthMessage(error.message||"Could not verify your session.",true);}
+  finally{
+    authReady=true;window.bizkitFirebaseReady=true;
+    if(user){refreshAuthUI();continuePendingAction();maybeShowOnboarding();}
+  }
+});
+</script>
+</body>
+</html>
